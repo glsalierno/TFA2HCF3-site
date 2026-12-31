@@ -45,6 +45,8 @@ var loadScriptAsync = function(uri){
     else module = {}
 
     var tag = document.createElement('script');
+    tag.integrity = 'sha384-aw5iA7iFqZo5E4v4mDoyQO2m9ySnonvy7DIAJCoNdzKYfB5xSzH/gz2LrPWYVg+5';
+    tag.crossOrigin = 'anonymous';
     tag.src = uri;
     tag.async = true;
     tag.onload = () => {
