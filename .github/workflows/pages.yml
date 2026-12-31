@@ -2,20 +2,24 @@ name: Deploy Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -25,3 +29,21 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  check:
+    name: pages-build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the site files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f about.html
+          test -f methods.html
+          test -f data.html
+          test -f gallery_molecules.html
+          test -f gallery-widgets.css
+          test -f dashboard.html
+          test -f assets/gallery_reaction_hero.png
