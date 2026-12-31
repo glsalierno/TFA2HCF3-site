@@ -1,0 +1,44 @@
+name: site-smoke
+
+# Browser smoke test for the GitHub Pages site: builds the site, serves it
+# locally, and checks it in headless Chromium (Playwright).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Playwright (pinned) and pytest
+        run: python -m pip install playwright==1.66.1 pytest-playwright==0.10.0 pytest==9.2.0
+      - name: Cache the Chromium browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-1.66.1-chromium-${{ runner.os }}
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Run the site smoke tests
+        env:
+          SITE_DIR: "."
+          # Known bugs, reported separately: dashboard.html references a missing
+          # figures/ folder (7 images 404); solvation_status_report.html links to
+          # missing si/README_SI.md and ../docs/solvation_2d_pes.md and scrolls
+          # sideways at 390 px; tfa_pes_3d_interactive.html has no <title>.
+          SITE_SMOKE_KNOWN_BROKEN: dashboard.html,solvation_status_report.html,tfa_pes_3d_interactive.html
+          SITE_SMOKE_KNOWN_BROKEN_REASON: "known TFA2HCF3-site bugs (missing figures/ files, broken report links, mobile overflow, missing title)"
+        run: python -m pytest browser_smoke/site_smoke.py -v -rxXs --browser chromium
