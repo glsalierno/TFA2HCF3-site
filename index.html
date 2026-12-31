@@ -1,54 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>TFA₂HCF₃ — Home</title>
-  <meta name="description" content="Interactive publication site for the TFA₂HCF₃ computational chemistry project."/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="gallery.css"/>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TFA₂HCF₃ — Interactive publication site</title>
+  <meta name="description" content="Interactive publication site for the TFA₂HCF₃ computational chemistry project (trifluoroacetic acid decarboxylation, CF₃COOH → CF₃H + CO₂).">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand">
-      <span class="brand-icon" aria-hidden="true">🧪</span>
-      <h1>TFA₂HCF₃ Project</h1>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main">TFA₂HCF₃</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="methods.html">Methods</a></li>
+          <li><a href="gallery_molecules.html">Gallery</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="https://github.com/glsalierno/TFA2HCF3-site">GitHub</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="subtitle">CF₃COOH → CF₃H + CO₂ · interactive publication site</p>
-    <p class="affiliation">Salierno Lab · Computational Chemistry</p>
-    <nav class="site-nav" aria-label="Primary">
-      <ul>
-        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="methods.html">Methods</a></li>
-        <li><a href="gallery_molecules.html">Gallery</a></li>
-        <li><a href="data.html">Data</a></li>
-      </ul>
-    </nav>
   </header>
-  <main>
-    <section class="hero">
-      <h2>Welcome</h2>
-      <p>
-        Drag-to-rotate molecular viewers and PES explorers for the trifluoroacetic acid
-        decarboxylation study. Start with the interactive gallery.
-      </p>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="wrap intro-grid">
+        <div>
+          <h1 id="title">TFA₂HCF₃</h1>
+          <p class="summary">Interactive publication site for the TFA₂HCF₃ computational chemistry project (trifluoroacetic acid decarboxylation, <strong>CF₃COOH → CF₃H + CO₂</strong>). It hosts drag-to-rotate 3Dmol.js molecular viewers, a 3D PES explorer, and related HTML pages.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="gallery_molecules.html">Open the gallery</a>
+            <a class="btn" href="tfa_pes_3d_interactive.html">3D PES explorer</a>
+            <a class="btn" href="dashboard.html">Dashboard</a>
+          </div>
+          <p class="intro-meta">Static HTML site · MIT-licensed</p>
+        </div>
+        <figure class="preview">
+          <img src="assets/gallery_reaction_hero.png" alt="Reaction stages of CF₃COOH decarboxylation to CF₃H and CO₂, shown as stick-and-sphere structures" width="1100" height="560">
+          <figcaption>Reaction stages: CF₃COOH → CF₃H + CO₂.</figcaption>
+        </figure>
+      </div>
     </section>
-    <div class="callout">
-      <p class="callout-title">📌 Open the gallery</p>
-      <p>
-        <a href="gallery_molecules.html">Interactive molecular gallery</a>
-        · <a href="tfa_pes_3d_interactive.html">3D PES explorer</a>
-        · <a href="dashboard.html">Dashboard</a>
-      </p>
-    </div>
+
+    <section class="block" id="welcome" aria-labelledby="welcome-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Welcome</p>
+          <h2 id="welcome-title">Start with the interactive gallery</h2>
+          <p>Drag-to-rotate molecular viewers and PES explorers for the trifluoroacetic acid decarboxylation study. Start with the interactive gallery.</p>
+        </div>
+        <div class="cards">
+          <article class="cardlet featured">
+            <p class="tag">Gallery</p>
+            <h3>Interactive molecular gallery</h3>
+            <p>Reaction stages, solvation sizes, and hydrogen-bond contacts in 3Dmol.js viewers.</p>
+            <p class="card-end"><a href="gallery_molecules.html">Open the gallery →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">PES</p>
+            <h3>3D PES explorer</h3>
+            <p>Interactive 3D potential-energy surface for the TFA decarboxylation study.</p>
+            <p class="card-end"><a href="tfa_pes_3d_interactive.html">Open the 3D PES explorer →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Dashboard</p>
+            <h3>PES / solvation dashboard</h3>
+            <p>Solvation status on the H-transfer 2D planes, with links to the solvation status report.</p>
+            <p class="card-end"><a href="dashboard.html">Open the dashboard →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block block-tint" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Source · default branch</p>
+          <h2 id="download-title">Get the code</h2>
+          <p>There is no GitHub release. Clone this site repository or download the source archive of the default branch. The analysis code is in a private repository.</p>
+        </div>
+        <div class="cards">
+          <article class="cardlet featured">
+            <p class="tag">Recommended</p>
+            <h3>Clone with git</h3>
+            <p>Clone the public site repository.</p>
+            <pre tabindex="0" role="region" aria-label="Clone command"><code>git clone https://github.com/glsalierno/TFA2HCF3-site.git</code></pre>
+            <p class="card-end"><a href="https://github.com/glsalierno/TFA2HCF3-site">Open the repository →</a></p>
+          </article>
+          <article class="cardlet">
+            <p class="tag">Source archive</p>
+            <h3>Source .zip</h3>
+            <p>Zip archive of the default branch.</p>
+            <p class="card-end"><a href="https://github.com/glsalierno/TFA2HCF3-site/archive/refs/heads/main.zip">Download source .zip →</a></p>
+          </article>
+        </div>
+        <p class="note"><a href="https://github.com/glsalierno/TFA2HCF3-site/archive/refs/heads/main.tar.gz">source .tar.gz</a> · Preview locally with <code>python -m http.server 8000 --directory .</code></p>
+      </div>
+    </section>
+
+    <section class="block" id="workflow" aria-labelledby="workflow-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">How it works</p>
+          <h2 id="workflow-title">What this site shows</h2>
+          <p>The public site mirrors interactive HTML for the TFA₂HCF₃ study: gas-phase stages, microsolvation, and hydrogen-bond contacts.</p>
+        </div>
+        <ol class="steps steps-3">
+          <li><h3>Reaction stages</h3><p>The gallery shows reaction stages for CF₃COOH → CF₃H + CO₂ in drag-to-rotate 3Dmol.js viewers.</p></li>
+          <li><h3>Solvation and H-bonds</h3><p>Other gallery tabs show solvation sizes and hydrogen-bond contacts.</p></li>
+          <li><h3>PES and dashboard</h3><p>The 3D PES explorer and the dashboard cover the potential-energy surface and the solvation status already published on this site.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="docs" aria-labelledby="docs-title">
+      <div class="wrap">
+        <div class="block-head">
+          <p class="kicker">Pages on this site</p>
+          <h2 id="docs-title">Documentation</h2>
+          <p>The existing pages stay at the same addresses.</p>
+        </div>
+        <ul class="doc-list">
+          <li><a href="about.html"><div><strong>About</strong><span>Interactive visuals for gas-phase stages, microsolvation, and hydrogen-bond contacts.</span></div></a></li>
+          <li><a href="methods.html"><div><strong>Methods</strong><span>Electronic-structure workflows, solvation tiers, and gallery assets.</span></div></a></li>
+          <li><a href="data.html"><div><strong>Data</strong><span>What this public companion site mirrors, and where the source data live.</span></div></a></li>
+          <li><a href="https://github.com/glsalierno/TFA2HCF3-site#readme"><div><strong>README</strong><span>Site purpose, deploy notes, and local preview.</span></div></a></li>
+        </ul>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer">
-    <p>© 2026 Salierno Lab</p>
-    <p><a href="https://github.com/glsalierno/TFA2HCF3-site">github.com/glsalierno/TFA2HCF3-site</a></p>
-    <p>Last updated: August 2026</p>
+  <footer class="bottom">
+    <div class="wrap bottom-inner">
+      <div>
+        <p class="bottom-title">TFA₂HCF₃</p>
+        <p>Site released under the <a href="https://github.com/glsalierno/TFA2HCF3-site/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+      <nav class="bottom-links" aria-label="Contact and project links">
+        <a href="https://github.com/glsalierno/TFA2HCF3-site/issues">Contact via GitHub comment</a>
+        <a href="https://orcid.org/0000-0002-2903-0575">ORCID</a>
+        <a href="https://github.com/glsalierno/TFA2HCF3-site/issues/new">Open a new issue</a>
+      </nav>
+    </div>
   </footer>
 </body>
 </html>

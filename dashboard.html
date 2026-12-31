@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<title>TFA2HCF3 dashboard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TFA2HCF3 dashboard</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="style.css">
 <style>
   body { font-family: DejaVu Sans, Helvetica, Arial, sans-serif; margin: 2rem; color: #222; }
   h1 { font-size: 1.6rem; }
@@ -21,6 +24,25 @@
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">TFA₂HCF₃</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="methods.html">Methods</a></li>
+          <li><a href="gallery_molecules.html">Gallery</a></li>
+          <li><a href="data.html">Data</a></li>
+          <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+          <li><a href="https://github.com/glsalierno/TFA2HCF3-site">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="report-page">
+    <div class="wrap">
 <h1>TFA2HCF3 — PES / solvation dashboard</h1>
 <p class="note">Generated 2026-08-08 13:35 UTC. Figures appear when files exist (CPCM/cluster jobs may still be running).</p>
 
@@ -63,6 +85,20 @@ Legacy <code>solvation_scan</code> / overlap / barrier-vs-<em>n</em> figures are
 See <a href='si/README_SI.md'>publication/si/README_SI.md</a>.
 </div>
 <div class="grid"><figure class='card'><img src='figures/solvation_convergence.png' alt='SI — 1D barrier vs n(H₂O)'/><figcaption>SI — 1D barrier vs n(H₂O)</figcaption></figure><figure class='card'><img src='figures/path_other_dimensions.png' alt='Path projections (all planes)'/><figcaption>Path projections (all planes)</figcaption></figure></div>
-
+    </div>
+  </main>
+  <footer class="bottom">
+    <div class="wrap bottom-inner">
+      <div>
+        <p class="bottom-title">TFA₂HCF₃</p>
+        <p>Site released under the <a href="https://github.com/glsalierno/TFA2HCF3-site/blob/main/LICENSE">MIT License</a>.</p>
+      </div>
+      <nav class="bottom-links" aria-label="Contact and project links">
+        <a href="https://github.com/glsalierno/TFA2HCF3-site/issues">Contact via GitHub comment</a>
+        <a href="https://orcid.org/0000-0002-2903-0575">ORCID</a>
+        <a href="https://github.com/glsalierno/TFA2HCF3-site/issues/new">Open a new issue</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
