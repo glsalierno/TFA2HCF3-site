@@ -14,6 +14,7 @@
  table { border-collapse: collapse; margin: 0.6rem 0 1.2rem; }
  th, td { border: 1px solid #ccc; padding: 0.35rem 0.55rem; font-size: 0.9rem; }
  .ok { color: #009E73; } .miss { color: #888; }
+ .table-scroll { max-width: 100%; overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -48,19 +49,23 @@ large droplets remain 1D.</em>
 </div>
 
 <h2>Tier A — CPCM on gas 2D PES</h2>
+<div class="table-scroll" role="region" aria-label="Tier A — CPCM on gas 2D PES" tabindex="0">
 <table>
 <tr><th>pair</th><th>status</th><th>n_ok</th><th>n_total</th><th>ΔĒ (kcal/mol)</th></tr>
 <tr><td><code>cc_ch</code></td><td>OK</td><td>—</td><td>72</td><td>—</td></tr>
 <tr><td><code>oh_ch</code></td><td>OK</td><td>—</td><td>56</td><td>—</td></tr>
 </table>
+</div>
 <p>Expected figures:</p>
 <ul><li class='miss'><code>publication/figures/pes2d_cpcm_cc_ch_triplet.pdf</code> — not yet</li><li class='miss'><code>publication/figures/pes2d_cpcm_cc_ch_delta.pdf</code> — not yet</li><li class='miss'><code>publication/figures/pes2d_cpcm_oh_ch_triplet.pdf</code> — not yet</li><li class='miss'><code>publication/figures/pes2d_cpcm_oh_ch_delta.pdf</code> — not yet</li></ul>
 
 <h2>Tier B — sparse cluster dual-constraint 2D</h2>
+<div class="table-scroll" role="region" aria-label="Tier B — sparse cluster dual-constraint 2D" tabindex="0">
 <table>
 <tr><th>pair</th><th>status</th><th>n_ok</th><th>n_total</th><th>notes</th></tr>
 <tr><td><code>cc_ch</code></td><td>OK</td><td>—</td><td>9</td><td>—</td></tr>
 </table>
+</div>
 <ul><li class='miss'><code>publication/figures/pes2d_cluster_5w_cc_ch.pdf</code> — not yet</li><li class='miss'><code>publication/figures/pes2d_cluster_15w_cc_ch.pdf</code> — not yet</li></ul>
 
 <h2>Tier C / SI — 1D barrier vs n(H₂O) (validation only)</h2>
@@ -68,6 +73,7 @@ large droplets remain 1D.</em>
 These rows are the <strong>legacy aerosol / microsolvation ladder</strong>.
 They support convergence checks; they are <strong>not</strong> the lead solvation figure.
 </div>
+<div class="table-scroll" role="region" aria-label="Tier C / SI — 1D barrier vs n(H₂O)" tabindex="0">
 <table>
 <tr><th>label</th><th>n(H₂O)</th><th>method</th><th>barrier (kcal/mol)</th></tr>
 <tr><td>Gas</td><td>0</td><td>DLPNO-CCSD(T)/TZVP</td><td>79.26</td></tr>
@@ -78,6 +84,7 @@ They support convergence checks; they are <strong>not</strong> the lead solvatio
 <tr><td>100w QM/MM</td><td>100</td><td>QM/MM B3LYP-D4/def2-SVP // TIP3P</td><td>67.30</td></tr>
 <tr><td>100w QM/MM/TZVP</td><td>100</td><td>QM/MM ωB97X-D3/def2-TZVP // TIP3P</td><td>64.31</td></tr>
 </table>
+</div>
 <ul><li class='ok'><code>publication/figures/solvation_convergence.pdf</code></li><li class='ok'><code>data/processed/solvation_convergence.json</code></li></ul>
 
 <h2>Do not clobber</h2>
@@ -86,8 +93,6 @@ They support convergence checks; they are <strong>not</strong> the lead solvatio
 <li><code>results/cluster_barriers*.json</code> / <code>qmmm_barriers*.json</code></li>
 </ul>
 
-<p>See <a href="../docs/solvation_2d_pes.md">docs/solvation_2d_pes.md</a> ·
-<a href="si/README_SI.md">SI README</a>.</p>
     </div>
   </main>
   <footer class="bottom">
